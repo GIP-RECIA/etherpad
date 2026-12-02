@@ -324,7 +324,7 @@ export type SettingsType = {
   },
   adminEmail: string | null,
   getPublicSettings: () => Pick<SettingsType, "title" | "skinVariants"|"randomVersionString"|"skinName"|"toolbar"| "exposeVersion"| "gitVersion" | "enablePadWideSettings" | "privacyBanner">,
-  notifications?: {
+  notifications: {
     apiUrl?: string,
     apiKey?: string,
   },
@@ -751,6 +751,7 @@ const settings: SettingsType = {
     }
   },
   gitVersion: getGitCommit(),
+  notifications: {}
 }
 
 // Build the wire-shape of `privacyBanner` for clientVars / getPublicSettings().
